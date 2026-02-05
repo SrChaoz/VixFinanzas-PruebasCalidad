@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+<title>FinazasPro_Local_Tests</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Test Login</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>http://localhost:3000/login<datalist><option>http://localhost:3000/login</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//input[@value='']<datalist><option>xpath=//input[@value='']</option><option>xpath=//input</option></datalist></td><td></td></tr>
+<tr><td>type</td><td>xpath=//input[@value='KatalonTester']<datalist><option>xpath=//input[@value='KatalonTester']</option><option>xpath=//input</option></datalist></td><td>KatalonTester</td></tr>
+<tr><td>click</td><td>xpath=//input[@value='']<datalist><option>xpath=//input[@value='']</option><option>xpath=//div[2]/div/input</option></datalist></td><td></td></tr>
+<tr><td>type</td><td>xpath=//input[@value='12345678']<datalist><option>xpath=//input[@value='12345678']</option><option>xpath=//div[2]/div/input</option></datalist></td><td>12345678</td></tr>
+<tr><td>click</td><td>xpath=//button[@type='submit']<datalist><option>xpath=//button[@type='submit']</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Contraseña'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Usuario'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Regístrate gratis'])[1]/preceding::button[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='términos y condiciones'])[1]/preceding::button[2]</option><option>xpath=//*/text()[normalize-space(.)='Iniciar Sesión']/parent::*</option><option>xpath=//form/button</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/dashboard<datalist><option>http://localhost:3000/dashboard</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Navegacion Entre Paginas</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>http://localhost:3000/login<datalist><option>http://localhost:3000/login</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//input[@value='']<datalist><option>xpath=//input[@value='']</option><option>xpath=//input</option></datalist></td><td></td></tr>
+<tr><td>type</td><td>xpath=//input[@value='KatalonTester']<datalist><option>xpath=//input[@value='KatalonTester']</option><option>xpath=//input</option></datalist></td><td>KatalonTester</td></tr>
+<tr><td>type</td><td>xpath=//input[@value='12345678']<datalist><option>xpath=//input[@value='12345678']</option><option>xpath=//div[2]/div/input</option></datalist></td><td>12345678</td></tr>
+<tr><td>click</td><td>xpath=//button[@type='submit']<datalist><option>xpath=//button[@type='submit']</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Contraseña'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Usuario'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Regístrate gratis'])[1]/preceding::button[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='términos y condiciones'])[1]/preceding::button[2]</option><option>xpath=//*/text()[normalize-space(.)='Iniciar Sesión']/parent::*</option><option>xpath=//form/button</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/dashboard<datalist><option>http://localhost:3000/dashboard</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Dashboard'])[1]/following::span[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Dashboard'])[1]/following::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Gasto'])[1]/following::span[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Cuentas'])[1]/preceding::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Presupuestos'])[1]/preceding::span[2]</option><option>xpath=//*/text()[normalize-space(.)='Transacciones']/parent::*</option><option>xpath=//a[2]/span</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/transactions<datalist><option>http://localhost:3000/transactions</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Transacciones'])[1]/following::span[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Transacciones'])[1]/following::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Dashboard'])[1]/following::span[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Presupuestos'])[1]/preceding::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/preceding::span[2]</option><option>xpath=//*/text()[normalize-space(.)='Cuentas']/parent::*</option><option>xpath=//a[3]/span</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/accounts<datalist><option>http://localhost:3000/accounts</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>link=Presupuestos<datalist><option>link=Presupuestos</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Cuentas'])[1]/following::a[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Transacciones'])[1]/following::a[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/preceding::a[1]</option><option>xpath=//a[contains(@href, '/budgets')]</option><option>xpath=//a[4]</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/budgets<datalist><option>http://localhost:3000/budgets</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Presupuestos'])[1]/following::div[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Presupuestos'])[1]/following::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Cuentas'])[1]/following::div[3]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/preceding::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/preceding::div[2]</option><option>xpath=//a[5]/div</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/goals<datalist><option>http://localhost:3000/goals</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/following::div[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/following::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Presupuestos'])[1]/following::div[3]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/preceding::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Perfil'])[1]/preceding::div[2]</option><option>xpath=//a[6]/div</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/reminders<datalist><option>http://localhost:3000/reminders</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/following::span[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/following::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/following::span[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Cerrar Sesión'])[1]/preceding::span[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[2]/preceding::span[2]</option><option>xpath=//*/text()[normalize-space(.)='Perfil']/parent::*</option><option>xpath=//a[7]/span</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Longin Y Verificar</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>http://localhost:3000/login<datalist><option>http://localhost:3000/login</option></datalist></td><td></td></tr>
+<tr><td>type</td><td>xpath=//input[@value='KatalonTester']<datalist><option>xpath=//input[@value='KatalonTester']</option><option>xpath=//input</option></datalist></td><td>KatalonTester</td></tr>
+<tr><td>type</td><td>xpath=//input[@value='12345678']<datalist><option>xpath=//input[@value='12345678']</option><option>xpath=//div[2]/div/input</option></datalist></td><td>12345678</td></tr>
+<tr><td>click</td><td>xpath=//button[@type='submit']<datalist><option>xpath=//button[@type='submit']</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Contraseña'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Usuario'])[1]/following::button[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Regístrate gratis'])[1]/preceding::button[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='términos y condiciones'])[1]/preceding::button[2]</option><option>xpath=//*/text()[normalize-space(.)='Iniciar Sesión']/parent::*</option><option>xpath=//form/button</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>http://localhost:3000/dashboard<datalist><option>http://localhost:3000/dashboard</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/following::div[1]<datalist><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Recordatorios'])[1]/following::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Metas'])[1]/following::div[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Perfil'])[1]/preceding::div[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Cerrar Sesión'])[1]/preceding::div[2]</option><option>xpath=//a[7]/div</option></datalist></td><td></td></tr>
+<tr><td>verifyTextPresent</td><td>Perfil<datalist><option>Perfil</option></datalist></td><td></td></tr>
+<tr><td>verifyTextPresent</td><td>Katalon Tester<datalist><option>Katalon Tester</option></datalist></td><td></td></tr>
+</tbody></table>
+</body>
+</html>

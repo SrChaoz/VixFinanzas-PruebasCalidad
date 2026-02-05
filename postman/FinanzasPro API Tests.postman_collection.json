@@ -1,0 +1,893 @@
+{
+  "info": {
+    "_postman_id": "994f8e6b-f633-4c1b-b4d9-6d42b42495dc",
+    "name": "FinanzasPro API Tests",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51449726",
+    "_collection_link": "https://go.postman.co/collection/51449726-994f8e6b-f633-4c1b-b4d9-6d42b42495dc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Registro de Usuario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Verificar status code 201 (Created)",
+              "pm.test(\"Status code es 201 - Usuario creado\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Verificar tiempo de respuesta < 500ms",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Verificar que la respuesta es JSON válido",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Verificar que contiene token",
+              "pm.test(\"Respuesta contiene campo 'token'\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "    pm.expect(jsonData.token).to.be.a('string');",
+              "    pm.expect(jsonData.token.length).to.be.above(20);",
+              "});",
+              "",
+              "// Test 5: Verificar que contiene datos del usuario",
+              "pm.test(\"Respuesta contiene objeto 'user' con id y username\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('user');",
+              "    pm.expect(jsonData.user).to.have.property('id');",
+              "    pm.expect(jsonData.user).to.have.property('username');",
+              "});",
+              "",
+              "// Guardar token en variable de entorno para requests posteriores",
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"token\", jsonData.token);",
+              "    pm.environment.set(\"userId\", jsonData.user.id);",
+              "    console.log(\"Token guardado:\", jsonData.token.substring(0, 20) + \"...\");",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser_{{$timestamp}}\",\n  \"password\": \"Test123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login de Usuario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200 - Login exitoso\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene token",
+              "pm.test(\"Respuesta contiene token JWT válido\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "    pm.expect(jsonData.token).to.match(/^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+$/);",
+              "});",
+              "",
+              "// Test 5: Contiene datos de usuario",
+              "pm.test(\"Respuesta contiene datos del usuario\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.user).to.have.property('id');",
+              "    pm.expect(jsonData.user).to.have.property('username');",
+              "    pm.expect(jsonData.user.id).to.be.a('string');",
+              "    pm.expect(jsonData.user.username).to.be.a('string');",
+              "});",
+              "",
+              "// Guardar token",
+              "if (pm.response.code === 200) {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"token\", jsonData.token);",
+              "    pm.environment.set(\"userId\", jsonData.user.id);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser_1234567890\",\n  \"password\": \"Test123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Cuenta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Cuenta creada correctamente\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.account).to.have.property('id');",
+              "    pm.environment.set(\"accountId\", jsonData.account.id);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cuenta Corriente\",\n  \"type\": \"Banco\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Transaccion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 201",
+              "pm.test(\"Status code es 201 - Transacción creada\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene transacción creada",
+              "pm.test(\"Respuesta contiene objeto 'transaction' con datos correctos\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('transaction');",
+              "    pm.expect(jsonData.transaction).to.have.property('id');",
+              "    pm.expect(parseFloat(jsonData.transaction.amount)).to.equal(150.50);",
+              "    pm.expect(jsonData.transaction.type).to.equal(\"EXPENSE\");",
+              "    pm.expect(jsonData.transaction.category).to.equal(\"Alimentación\");",
+              "});",
+              "",
+              "// Test 5: Guardar ID para tests posteriores",
+              "pm.test(\"ID de transacción guardado en variables\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"transactionId\", jsonData.transaction.id);",
+              "    pm.expect(pm.environment.get(\"transactionId\")).to.be.a('string');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 150.50,\n  \"type\": \"EXPENSE\",\n  \"category\": \"Alimentación\",\n  \"notes\": \"Compra en supermercado\",\n  \"accountId\": \"{{accountId}}\",\n  \"isRecurring\": false,\n  \"date\": \"2026-01-18T10:30:00.000Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Transacciones",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene array de transacciones",
+              "pm.test(\"Respuesta contiene array 'transactions'\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('transactions');",
+              "    pm.expect(jsonData.transactions).to.be.an('array');",
+              "});",
+              "",
+              "// Test 5: Estructura de transacción válida (si hay datos)",
+              "pm.test(\"Cada transacción tiene estructura correcta\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.transactions.length > 0) {",
+              "        var transaction = jsonData.transactions[0];",
+              "        pm.expect(transaction).to.have.property('id');",
+              "        pm.expect(transaction).to.have.property('amount');",
+              "        pm.expect(transaction).to.have.property('type');",
+              "        pm.expect(transaction).to.have.property('category');",
+              "        pm.expect(transaction).to.have.property('date');",
+              "        pm.expect(transaction.type).to.be.oneOf(['INCOME', 'EXPENSE']);",
+              "        ",
+              "        // Guardar ID de la primera transacción para tests posteriores",
+              "        pm.environment.set(\"transactionId\", transaction.id);",
+              "    }",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Estadisticas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene estadísticas completas",
+              "pm.test(\"Respuesta contiene objeto 'statistics' con campos requeridos\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('statistics');",
+              "    pm.expect(jsonData.statistics).to.have.property('totalIncome');",
+              "    pm.expect(jsonData.statistics).to.have.property('totalExpenses');",
+              "    pm.expect(jsonData.statistics).to.have.property('balance');",
+              "});",
+              "",
+              "// Test 5: Valores numéricos válidos",
+              "pm.test(\"Estadísticas contienen valores numéricos válidos\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var stats = jsonData.statistics;",
+              "    ",
+              "    pm.expect(parseFloat(stats.totalIncome)).to.be.a('number');",
+              "    pm.expect(parseFloat(stats.totalExpenses)).to.be.a('number');",
+              "    pm.expect(parseFloat(stats.balance)).to.be.a('number');",
+              "    ",
+              "    // Balance debe ser igual a ingresos - gastos",
+              "    var calculatedBalance = parseFloat(stats.totalIncome) - parseFloat(stats.totalExpenses);",
+              "    pm.expect(parseFloat(stats.balance)).to.be.closeTo(calculatedBalance, 0.01);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions/statistics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions",
+            "statistics"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Transaccion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200 - Transacción actualizada\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Datos actualizados correctamente",
+              "pm.test(\"Transacción contiene datos actualizados\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(parseFloat(jsonData.transaction.amount)).to.be.closeTo(200.00, 0.01);",
+              "    pm.expect(jsonData.transaction.category).to.equal(\"Transporte\");",
+              "    pm.expect(jsonData.transaction.notes).to.include(\"Actualizado\");",
+              "});",
+              "",
+              "// Test 5: ID no cambió",
+              "pm.test(\"ID de transacción permanece igual\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.transaction.id).to.equal(pm.environment.get(\"transactionId\"));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 200.00,\n  \"type\": \"EXPENSE\",\n  \"category\": \"Transporte\",\n  \"notes\": \"Gasolina - Actualizado\",\n  \"accountId\": \"{{accountId}}\",\n  \"isRecurring\": false,\n  \"date\": \"2026-01-18T10:30:00.000Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions",
+            "{{transactionId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Presupuesto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 201",
+              "pm.test(\"Status code es 201 - Presupuesto creado\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene presupuesto creado",
+              "pm.test(\"Respuesta contiene objeto 'budget' con datos correctos\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('budget');",
+              "    pm.expect(jsonData.budget).to.have.property('id');",
+              "    pm.expect(jsonData.budget.category).to.equal(\"Transporte\");",
+              "    pm.expect(parseFloat(jsonData.budget.limitAmount)).to.be.closeTo(500.00, 0.01);",
+              "});",
+              "",
+              "// Test 5: Guardar ID",
+              "pm.test(\"ID de presupuesto guardado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"budgetId\", jsonData.budget.id);",
+              "    pm.expect(pm.environment.get(\"budgetId\")).to.be.a('string');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Transporte\",\n  \"limitAmount\": 500.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/budgets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "budgets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Meta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 201",
+              "pm.test(\"Status code es 201 - Meta creada\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene meta creada",
+              "pm.test(\"Respuesta contiene objeto 'goal' con datos correctos\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('goal');",
+              "    pm.expect(jsonData.goal).to.have.property('id');",
+              "    pm.expect(jsonData.goal.name).to.equal(\"Vacaciones 2026\");",
+              "    pm.expect(parseFloat(jsonData.goal.targetAmount)).to.be.closeTo(5000.00, 0.01);",
+              "    pm.expect(parseFloat(jsonData.goal.currentAmount)).to.be.closeTo(1000.00, 0.01);",
+              "});",
+              "",
+              "// Test 5: Guardar ID",
+              "pm.test(\"ID de meta guardado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"goalId\", jsonData.goal.id);",
+              "    pm.expect(pm.environment.get(\"goalId\")).to.be.a('string');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vacaciones 2026\",\n  \"targetAmount\": 5000.00,\n  \"currentAmount\": 1000.00,\n  \"deadline\": \"2026-12-31T00:00:00.000Z\",\n  \"description\": \"Viaje a Europa\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/goals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "goals"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Metas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Contiene array de metas",
+              "pm.test(\"Respuesta contiene array 'goals'\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('goals');",
+              "    pm.expect(jsonData.goals).to.be.an('array');",
+              "});",
+              "",
+              "// Test 5: Estructura de meta válida",
+              "pm.test(\"Cada meta tiene estructura correcta\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.goals.length > 0) {",
+              "        var goal = jsonData.goals[0];",
+              "        pm.expect(goal).to.have.property('id');",
+              "        pm.expect(goal).to.have.property('name');",
+              "        pm.expect(goal).to.have.property('targetAmount');",
+              "        pm.expect(goal).to.have.property('currentAmount');",
+              "        pm.expect(goal).to.have.property('isCompleted');",
+              "        ",
+              "        // Guardar ID",
+              "        pm.environment.set(\"goalId\", goal.id);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/goals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "goals"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Meta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200 - Meta actualizada\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Datos actualizados",
+              "pm.test(\"Meta contiene datos actualizados correctamente\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.goal.name).to.include(\"Actualizadas\");",
+              "    pm.expect(parseFloat(jsonData.goal.targetAmount)).to.be.closeTo(6000.00, 0.01);",
+              "    pm.expect(parseFloat(jsonData.goal.currentAmount)).to.be.closeTo(2500.00, 0.01);",
+              "});",
+              "",
+              "// Test 5: Progreso calculado correctamente",
+              "pm.test(\"Progreso de meta es correcto\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var current = parseFloat(jsonData.goal.currentAmount);",
+              "    var target = parseFloat(jsonData.goal.targetAmount);",
+              "    var expectedProgress = (current / target) * 100;",
+              "    ",
+              "    pm.expect(expectedProgress).to.be.closeTo(41.67, 0.1); // 2500/6000 = 41.67%",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vacaciones Actualizadas\",\n  \"targetAmount\": 6000.00,\n  \"currentAmount\": 2500.00,\n  \"deadline\": \"2026-12-31T00:00:00.000Z\",\n  \"description\": \"Viaje a Europa - Meta actualizada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/goals/{{goalId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "goals",
+            "{{goalId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Transaccion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Status code 200",
+              "pm.test(\"Status code es 200 - Transacción eliminada\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Tiempo de respuesta",
+              "pm.test(\"Tiempo de respuesta menor a 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Respuesta es JSON",
+              "pm.test(\"Respuesta es JSON válido\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Mensaje de confirmación",
+              "pm.test(\"Respuesta contiene mensaje de confirmación\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('message');",
+              "    pm.expect(jsonData.message).to.match(/deleted|eliminad/i);",
+              "});",
+              "",
+              "// Test 5: Limpiar variable de entorno",
+              "pm.test(\"Variable transactionId limpiada\", function () {",
+              "    pm.environment.unset(\"transactionId\");",
+              "    pm.expect(pm.environment.get(\"transactionId\")).to.be.undefined;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions",
+            "{{transactionId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
